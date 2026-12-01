@@ -35,7 +35,7 @@
   },
   "devDependencies": {
     "playwright-core": "^1.65.0",
-    "wrangler": "4.159.0"
+    "wrangler": "4.169.0"
   },
   "engines": {
     "node": ">=22"
