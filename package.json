@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Local-first one-page public checklist generator",
-  "homepage": "https://mantou-checklist.pages.dev/",
+  "homepage": "https://dca.bymantou.com/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Maoxin1/mantou-checklist.git"
