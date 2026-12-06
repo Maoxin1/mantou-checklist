@@ -1,4 +1,4 @@
-const CACHE_NAME = "personal-investment-checklist-v37";
+const CACHE_NAME = "personal-investment-checklist-v38";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -15,10 +15,10 @@ const APP_SHELL = [
   "./backup.js",
   "./manifest.webmanifest",
   "./editor.webmanifest",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-192.svg",
-  "./icons/icon-512.svg"
+  "./icons/icon-192.png?v=2",
+  "./icons/icon-512.png?v=2",
+  "./icons/icon-192.svg?v=2",
+  "./icons/icon-512.svg?v=2"
 ];
 
 self.addEventListener("install", (event) => {
