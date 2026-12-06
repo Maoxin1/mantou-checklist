@@ -11,24 +11,14 @@
 
   <!-- Hand-drawn 3-Item Daily Checklist Card ("每日三件事") -->
   <g stroke="#201f1c" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Warm Clay Outer Clipboard Frame -->
     <rect x="96" y="188" width="320" height="262" rx="34" fill="#efd6c4" stroke-width="16"/>
-    <!-- Cream Paper Sheet Inside -->
     <rect x="122" y="212" width="268" height="214" rx="20" fill="#fffdf9" stroke-width="12"/>
-
-    <!-- Row 1: Completed Terracotta Check + Ink Line -->
     <path d="M 154 260 L 172 278 L 204 242" fill="none" stroke="#df6426" stroke-width="18"/>
     <path d="M 232 262 L 350 262" fill="none" stroke-width="15"/>
-
-    <!-- Row 2: Completed Terracotta Check + Ink Line -->
     <path d="M 154 322 L 172 340 L 204 304" fill="none" stroke="#df6426" stroke-width="18"/>
     <path d="M 232 324 L 350 324" fill="none" stroke-width="15"/>
-
-    <!-- Row 3: Completed Terracotta Check + Ink Line -->
     <path d="M 154 384 L 172 402 L 204 366" fill="none" stroke="#df6426" stroke-width="18"/>
     <path d="M 232 386 L 330 386" fill="none" stroke-width="15"/>
-
-    <!-- Two Little Ink Paws Gripping the Top Edge of the Clipboard -->
     <path d="M 176 188 C 172 170, 196 170, 198 188" fill="#fffaf1" stroke-width="13"/>
     <path d="M 314 188 C 312 170, 336 170, 332 188" fill="#fffaf1" stroke-width="13"/>
   </g>
