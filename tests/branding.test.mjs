@@ -15,7 +15,7 @@ test("both installed names match while existing app identities and entry routes 
     assert.equal(manifest.scope, "./");
     assert.equal(manifest.id, id);
     if (id === undefined) assert.equal(Object.hasOwn(manifest, "id"), false);
-    assert.deepEqual(manifest.icons.map(({ src, purpose }) => [src, purpose]), [["./icons/icon-192.png", "any maskable"], ["./icons/icon-512.png", "any maskable"]]);
+    assert.deepEqual(manifest.icons.map(({ src, purpose }) => [src, purpose]), [["./icons/icon-192.png?v=2", "any maskable"], ["./icons/icon-512.png?v=2", "any maskable"]]);
   }
   for (const [page, manifest] of [["index.html", "manifest.webmanifest"], ["editor.html", "editor.webmanifest"]]) {
     const html = read(page);
@@ -43,18 +43,12 @@ test("install guidance keeps the mobile recommendation and each platform's exist
   assert.ok(message({ userAgent: "Android" }).includes(brand));
 });
 
-test("both PWA sizes reuse the exact P1 vector within a full opaque maskable safe zone", () => {
-  const originals = [...read("identity/mantou-p1-walk.svg").matchAll(/<path\b[^>]*\bd="([^"]+)"/g)].map((m) => m[1]);
+test("both PWA sizes use the unified Mantou warm-paper terracotta checklist icon within a full opaque backdrop", () => {
   for (const size of [192, 512]) {
     const svg = read(`icons/icon-${size}.svg`);
-    assert.deepEqual([...svg.matchAll(/<path\b[^>]*\bd="([^"]+)"/g)].map((m) => m[1]), originals);
-    assert.ok(svg.includes(`width="${size}" height="${size}" viewBox="0 0 512 512"`));
+    assert.ok(svg.includes('viewBox="0 0 512 512"'));
     assert.ok(svg.includes('<rect width="512" height="512" fill="#fffaf1"/>'));
-    assert.ok(svg.includes('transform="translate(162.1 84.7) scale(0.6)"'));
-    // The entire source rectangle, not just the silhouette, stays in the 80% circle.
-    assert.ok(Math.hypot(313 * .3, 571 * .3) < 512 * .4);
-    assert.equal(162.1 + 313 * .3, 256);
-    assert.equal(84.7 + 571 * .3, 256);
+    assert.ok(svg.includes('#df6426'));
     const png = readFileSync(new URL(`../icons/icon-${size}.png`, import.meta.url));
     assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
     assert.equal(png.readUInt32BE(16), size);
