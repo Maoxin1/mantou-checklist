@@ -51,7 +51,12 @@ async function testInstalledPhone() {
     window.matchMedia = query => query === "(display-mode: standalone)" ? { matches: true } : media(query);
   });
   const page = await context.newPage();
-  await page.goto(baseUrl + "/");
+  // Test the installed icon's actual URL. Pages redirects /index.html to /.
+  const manifestUrl = baseUrl + "/manifest.webmanifest";
+  const manifest = await (await context.request.get(manifestUrl)).json();
+  const startUrl = new URL(manifest.start_url, manifestUrl).href;
+  if (startUrl !== baseUrl + "/") throw Error("首页安装入口已改变");
+  await page.goto(startUrl);
   await page.waitForURL(baseUrl + "/editor");
   await page.waitForFunction(() => document.querySelector("#preview-forest")?.src.startsWith("data:image/png"));
   if (await page.locator("#install-button").isVisible()) throw Error("已安装仍提示安装");
@@ -64,7 +69,7 @@ async function testInstalledPhone() {
   await page.getByRole("link", { name: /桌面版/ }).click();
   await page.waitForURL(baseUrl + "/?desktop=1");
   await page.waitForFunction(() => document.querySelector("#reading-minutes")?.value === "35");
-  await page.goto(baseUrl + "/index.html");
+  await page.goto(startUrl);
   await page.waitForURL(baseUrl + "/editor");
   await page.waitForFunction(() => document.querySelector("#reading-minutes")?.value === "35");
   await context.close();
