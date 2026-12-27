@@ -32,7 +32,7 @@ test("both installed names match while existing app identities and entry routes 
 
 test("install guidance keeps the mobile recommendation and each platform's existing path", () => {
   assert.match(read("index.html"), /手机使用与安装，推荐先打开<a href="\.\/editor">手机编辑器<\/a>/);
-  assert.match(read("editor.html"), /href="\.\/" aria-label="打开 mantou 定投清单桌面版">桌面版/);
+  assert.match(read("editor.html"), /href="\.\/\?desktop=1" aria-label="打开 mantou 定投清单桌面版">桌面版/);
   const source = read("app.js").match(/function getInstallHelpMessage\(\) \{[\s\S]*?\n\}/)[0];
   const message = (navigator) => vm.runInNewContext(`${source}; getInstallHelpMessage()`, { navigator });
   for (const navigator of [{ userAgent: "iPhone" }, { userAgent: "Mozilla", platform: "MacIntel", maxTouchPoints: 5 }]) {

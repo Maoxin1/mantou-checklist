@@ -2,10 +2,10 @@ import { STORAGE_KEY, RECOVERY_KEY, getWeekKey, toLocalISODate, isISODate, sanit
 import { drawIdentity } from "./identity.js";
 
 const fallbackConfig = {
-  diaryDay: 1291,
+  diaryDay: 0,
   bodyPhase: "作息重构",
   bodyMeta: "进行中",
-  readingPhase: "精读：《Beyond Feelings》\n略读：《The Craft of Research》",
+  readingPhase: "",
   readingTargetMinutes: 90,
   weeklyReadingTargetMinutes: 450,
   weeklyStrengthTarget: 3,
@@ -262,8 +262,10 @@ function bindEvents() {
   elements.download.addEventListener("click", downloadPoster);
   elements.install.addEventListener("click", installApp);
 
-  if (window.matchMedia("(display-mode: standalone)").matches) {
+  if (window.matchMedia("(display-mode: standalone)").matches || window.navigator?.standalone === true) {
     elements.install.hidden = true;
+    document.querySelector(".install-guidance")?.setAttribute("hidden", "");
+    return;
   }
 
   window.addEventListener("beforeinstallprompt", (event) => {
