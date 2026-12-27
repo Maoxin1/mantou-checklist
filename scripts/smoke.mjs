@@ -44,6 +44,33 @@ async function testInstallHelp(userAgent, expectedText) {
   await context.close();
 }
 
+async function testInstalledPhone() {
+  const context = await browser.newContext({ isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } });
+  await context.addInitScript(() => {
+    const media = window.matchMedia.bind(window);
+    window.matchMedia = query => query === "(display-mode: standalone)" ? { matches: true } : media(query);
+  });
+  const page = await context.newPage();
+  await page.goto(baseUrl + "/");
+  await page.waitForURL(baseUrl + "/editor");
+  await page.waitForFunction(() => document.querySelector("#preview-forest")?.src.startsWith("data:image/png"));
+  if (await page.locator("#install-button").isVisible()) throw Error("已安装仍提示安装");
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await page.locator("#reading-minutes").fill("35");
+  await page.locator("#reading-minutes").blur();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem(window.checklistStorage.key))?.readingMinutes === 35);
+  await context.setOffline(true);
+  await page.getByRole("link", { name: /桌面版/ }).click();
+  await page.waitForURL(baseUrl + "/?desktop=1");
+  await page.waitForFunction(() => document.querySelector("#reading-minutes")?.value === "35");
+  await page.goto(baseUrl + "/index.html");
+  await page.waitForURL(baseUrl + "/editor");
+  await page.waitForFunction(() => document.querySelector("#reading-minutes")?.value === "35");
+  await context.close();
+}
+await testInstalledPhone();
+
 const mainPage = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
 const mainErrors = [];
 mainPage.on("pageerror", (error) => mainErrors.push(error.message));
@@ -52,7 +79,8 @@ await mainPage.locator("#reading-minutes").waitFor({ state: "visible", timeout: 
 await mainPage.waitForFunction(() => document.querySelector("#preview-forest")?.src.startsWith("data:image/png"));
 
 await mainPage.locator("details").first().evaluate((details) => { details.open = true; });
-const expectedReading = "精读：《Beyond Feelings》\n略读：《The Craft of Research》";
+const expectedReading = "";
+if ((await mainPage.locator("#diary-day").inputValue()) !== "0") throw new Error("新用户日记应从零开始");
 if ((await mainPage.locator("#body-phase").inputValue()) !== "作息重构") throw new Error("当前阶段默认值异常");
 if ((await mainPage.locator("#body-meta").inputValue()) !== "进行中") throw new Error("实验状态默认值异常");
 if ((await mainPage.locator("#reading-phase").inputValue()) !== expectedReading) throw new Error("当前阅读默认值异常");
@@ -86,7 +114,7 @@ const posterText = await mainPage.evaluate(() => {
   }
   return text;
 });
-for (const expectedText of ["当前重点", "作息重构 · 进行中", ...expectedReading.split("\n"), "阅读与思考", "100 分钟", "计划 90 分钟", "训练记录", "力量训练", "✓ 已完成", `累计有效 ${savedMain.diaryDay} 天`, "本周投入", "阅读与思考 · 保底"]) {
+for (const expectedText of ["当前重点", "作息重构 · 进行中", "未填写", "阅读与思考", "100 分钟", "计划 90 分钟", "训练记录", "力量训练", "✓ 已完成", `累计有效 ${savedMain.diaryDay} 天`, "本周投入", "阅读与思考 · 保底"]) {
   if (!posterText.includes(expectedText)) throw new Error(`成图缺少关键信息：${expectedText}`);
 }
 for (const retired of ["投资", "本周交付物", "暂无", "完成14天 V1 验收"]) {

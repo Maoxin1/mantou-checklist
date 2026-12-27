@@ -1,11 +1,12 @@
-const CACHE_NAME = "personal-investment-checklist-v38";
+const CACHE_NAME = "personal-investment-checklist-v39";
 const APP_SHELL = [
   "./",
+  "./?desktop=1",
   "./index.html",
   "./editor",
   "./styles.css?v=23",
   "./editor.css?v=19",
-  "./app.js?v=34",
+  "./app.js?v=35",
   "./editor.js?v=20",
   "./config.json",
   "./state.js",

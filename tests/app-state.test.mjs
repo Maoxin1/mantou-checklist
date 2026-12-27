@@ -109,7 +109,8 @@ test("reading-focus upgrade migrates known copy without changing daily records o
     assert.equal(app.storage.get(key), JSON.stringify(legacy), "Loading and previewing must not overwrite old storage");
     const text = app.posterCalls.map((call) => call.text);
     for (const retired of ["投资", "主动投资系统建设中", "本周交付物", "暂无", "完成14天 V1 验收"]) assert.ok(!text.includes(retired));
-    for (const book of config.readingPhase.split("\n")) assert.ok(text.includes(book));
+    assert.equal(config.readingPhase, "");
+    assert.equal(config.diaryDay, 0);
     assert.equal(await app.eval("saveState()"), true);
     const restored = createApp(stateHelpers.parseBackup(JSON.parse(app.storage.get(key))));
     assert.equal(restored.eval("JSON.stringify(getFormState())"), JSON.stringify(updated));

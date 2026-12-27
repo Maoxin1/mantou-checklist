@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      // Keep the original app identity and preserve explicit links and desktop navigation.
+      if (["/", "/index.html"].includes(location.pathname) && !location.search && !location.hash &&
+          (matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) &&
+          matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) <= 760) {
+        location.replace("/editor");
+      }
+    </script>
     <meta name="theme-color" content="#fffaf1" />
     <meta name="description" content="mantou 定投清单：只更新几个事实，即可生成每日行动卡片" />
     <meta name="application-name" content="mantou 定投清单" />
@@ -227,7 +235,7 @@
     <footer class="app-footer">把时间转化为能力、资本与自主权。</footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script type="module" src="./app.js?v=34"></script>
+    <script type="module" src="./app.js?v=35"></script>
     <script type="module" src="./backup.js"></script>
   </body>
 </html>
